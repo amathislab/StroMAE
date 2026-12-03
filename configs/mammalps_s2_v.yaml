@@ -1,0 +1,27 @@
+dataset:
+  video_path: null
+  anno_path: null
+  crop_path: null
+  audio_path: null
+  segmap_path: null
+  pose_path: null
+  features_path: null
+training:
+  modalities:
+  - video
+  modality_params:
+    video:
+      input_size: 224
+  heads:
+    actions:
+      metric: multilabel
+    activity:
+      metric: multiclass
+    species:
+      metric: multiclass
+  head_weights:
+    actions: 3.0
+    activity: 2.0
+    species: 4.0
+  num_frames: 16
+  input_size: 224

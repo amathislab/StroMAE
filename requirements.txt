@@ -1,0 +1,16 @@
+timm==0.4.12
+pyyaml
+tensorboardX==2.4
+six
+protobuf<=3.20.1
+decord
+opencv-python-headless
+scikit-image
+scipy
+soundfile
+tensorboard
+torcheval
+numpy==1.24.4
+wandb
+rich
+tqdm

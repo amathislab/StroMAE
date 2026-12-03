@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]  # SPDX `license` + `license-files` (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stromae"
+version = "1.0.0rc"
+description = "Flexible multimodal StroMAE fine-tuning framework (MammAlps, EPFL-Smart-Kitchen-30)"
+readme = "README.md"
+license = "CC-BY-NC-4.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9,<3.12"
+authors = [
+    {name = "Haozhe Qi"},
+    {name = "Valentin Gabef"},
+    {name = "Sacha Khosrowshahi"},
+    {name = "Andy Bonnetto"},
+    {name = "Alexander Mathis", email = "alexander.mathis@epfl.ch"}
+]
+
+dependencies = [
+    "timm==0.4.12",
+    "pyyaml",
+    "tensorboardX==2.4",
+    "six",  # needed by tensorboardX 2.4 but not declared by it
+    "protobuf<=3.20.1",  # tensorboardX 2.4 breaks with protobuf >= 4
+    "decord",
+    "opencv-python-headless",
+    "scikit-image",
+    "scipy",
+    "soundfile",
+    "tensorboard",
+    "torcheval",
+    "numpy==1.24.4",
+    "wandb",
+    "rich",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+deepspeed = ["deepspeed==0.19.2"]
+
+[project.scripts]
+stromae-finetune = "stromae.finetuning:cli_main"
+stromae-examples = "stromae.examples:cli_main"
+
+[tool.setuptools.packages.find]
+include = ["stromae*"]
+
+[tool.setuptools.package-data]
+stromae = ["configs/*.yaml"]

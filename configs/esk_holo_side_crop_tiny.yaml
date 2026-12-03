@@ -1,0 +1,34 @@
+dataset:
+  video_path: null
+  anno_path: null
+  crop_path: null
+  audio_path: null
+  segmap_path: null
+  pose_path: null
+  features_path: null
+training:
+  modalities:
+  - video
+  modality_params:
+    video:
+    - name: holo
+      input_size: 224
+    - name: side
+      input_size: 224
+      path_replace:
+      - hololens
+      - output0
+    - name: crop
+      input_size: 112
+      root_kwarg: crop_path
+      path_mode: index
+      spatial_crop: left_half
+  heads:
+    verb:
+      num_classes: 4
+      head_type: classification
+      metric: multiclass
+  head_weights:
+    verb: 1.0
+  num_frames: 16
+  input_size: 224

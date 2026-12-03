@@ -1,0 +1,2 @@
+import stromae.transforms.rand_augment as rand_augment
+import stromae.transforms.random_erasing as random_erasing

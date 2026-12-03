@@ -1,0 +1,30 @@
+dataset:
+  path_inference: dirname
+  video_path: null
+  anno_path: null
+  crop_path: null
+  audio_path: null
+  segmap_path: null
+  pose_path: null
+  features_path: null
+training:
+  modalities:
+  - video
+  - pose
+  modality_params:
+    video:
+      input_size: 224
+    pose:
+      pose_type: original
+      pose_embedding: concat
+      pose_components:
+      - body
+  heads:
+    verb:
+      num_classes: 4
+      head_type: classification
+      metric: multiclass
+  head_weights:
+    verb: 1.0
+  num_frames: 16
+  input_size: 224
